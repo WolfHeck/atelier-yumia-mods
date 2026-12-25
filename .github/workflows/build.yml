@@ -1,0 +1,43 @@
+
+name: Build YumiaCamera ASI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        uses: jdx/mise-action@v4
+
+      - name: Build YumiaCamera
+        shell: pwsh
+        run: mise run build
+
+      - name: Prepare ASI package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist
+
+          Copy-Item `
+            "build/yumia-camera/Release/YumiaCamera.dll" `
+            "dist/YumiaCamera.asi"
+
+          Copy-Item `
+            "yumia-camera/YumiaCamera.ini" `
+            "dist/YumiaCamera.ini"
+
+      - name: Upload compiled mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: YumiaCamera-ASI
+          path: dist/
+          if-no-files-found: error
