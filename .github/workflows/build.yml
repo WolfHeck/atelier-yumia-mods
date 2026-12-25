@@ -15,8 +15,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install build tools
-        uses: jdx/mise-action@v4
+      - name: Install mise
+        shell: pwsh
+        run: |
+          $version = "2026.12.17"
+          $url = "https://github.com/jdx/mise/releases/download/v$version/mise-v$version-windows-x64.zip"
+
+          Invoke-WebRequest $url -OutFile mise.zip
+          Expand-Archive mise.zip -DestinationPath "$env:RUNNER_TEMP\mise" -Force
+
+          $exe = Get-ChildItem "$env:RUNNER_TEMP\mise" -Filter mise.exe -Recurse |
+            Select-Object -First 1
+
+          if (-not $exe) {
+            throw "mise.exe not found in archive"
+          }
+
+          Add-Content $env:GITHUB_PATH $exe.DirectoryName
+
+      - name: Install project tools
+        shell: pwsh
+        run: mise install
 
       - name: Build YumiaCamera
         shell: pwsh
@@ -27,13 +46,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist
 
-          Copy-Item `
-            "build/yumia-camera/Release/YumiaCamera.dll" `
-            "dist/YumiaCamera.asi"
-
-          Copy-Item `
-            "yumia-camera/YumiaCamera.ini" `
-            "dist/YumiaCamera.ini"
+          Copy-Item "build/yumia-camera/Release/YumiaCamera.dll" "dist/YumiaCamera.asi"
 
       - name: Upload compiled mod
         uses: actions/upload-artifact@v4
