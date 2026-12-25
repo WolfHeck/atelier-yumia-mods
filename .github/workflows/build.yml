@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -28,7 +28,7 @@ jobs:
             Select-Object -First 1
 
           if (-not $exe) {
-            throw "mise.exe not found in archive"
+            throw "mise.exe not found"
           }
 
           Add-Content $env:GITHUB_PATH $exe.DirectoryName
@@ -41,26 +41,27 @@ jobs:
         shell: pwsh
         run: mise run build
 
-      - name: Prepare ASI package
+      - name: Prepare release files
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist
-
           Copy-Item "build/yumia-camera/Release/YumiaCamera.dll" "dist/YumiaCamera.asi"
 
-      - name: Upload compiled mod
-        uses: actions/upload-artifact@v4
-        with:
-          name: YumiaCamera-ASI
-          path: dist/
-          if-no-files-found: error
-      - name: Publish GitHub Release
+          $ini = Get-ChildItem -Path . -Filter "YumiaCamera.ini" -Recurse |
+            Select-Object -First 1
+
+          if ($ini) {
+            Copy-Item $ini.FullName "dist/YumiaCamera.ini"
+          }
+
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
         with:
-          tag_name: ${{ github.ref_name }}
-          name: YumiaCamera ${{ github.ref_name }}
+          tag_name: v1.0.${{ github.run_number }}
+          name: YumiaCamera v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           files: dist/*
+          fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
