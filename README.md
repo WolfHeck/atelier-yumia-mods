@@ -1,135 +1,156 @@
-
 # atelier-yumia-mods
 
-ユミアのアトリエ（Steam 版）向けの Mod 集です。
-
+A collection of mods for **Atelier Yumia: The Alchemist of Memories & the Envisioned Land** (Steam version).
 
 ## YumiaCamera
 
-カメラや操作、画面の表示などを設定ファイルで変更する Mod です。変更できる内容は次のとおりです。
+A mod that allows you to customize the camera, controls, and various visual settings through a configuration file.
 
-- フィールドのカメラ: 視野角、距離、回す速さと加速、回転の中心の高さ、見下ろせる角度、スティックの遊び、見上げたときの挙動
-- 戦闘: カメラの視野角と距離、ガードと交代のボタンの入れ替え
-- 写真モード: カメラを近づけてもキャラクターが消えないようにする
-- マップ: 右スティックでのスクロール、釣りポイントの表示、縮小時のファストトラベル地点の表示、縮小できる範囲の拡大
-- ハウジング: エリア外への移動、キャラクターの非表示、設備を置ける拠点と数の制限の解除
-- ショップ: トレード後のセリフのスキップ
-- 画面全体: 周辺減光の強さ
+The following features are available:
 
-設定ファイルの変更は、ゲーム起動中でもすぐに反映されます。
+- **Field Camera:** Field of view (FOV), camera distance, rotation speed and acceleration, rotation target height, downward camera angle, stick dead zone, and behavior when looking upward.
+- **Battle:** Camera FOV and distance, and the option to swap the Guard and Switch buttons.
+- **Photo Mode:** Prevents the character from disappearing when the camera gets too close.
+- **Map:** Scroll the map using the right stick, display fishing spots, keep fast travel locations visible when zoomed out, and increase the maximum zoom-out range.
+- **Housing:** Move outside the designated area, hide the character, and remove restrictions on which bases can have facilities and how many can be placed.
+- **Shop:** Skip dialogue after completing a trade.
+- **Graphics:** Adjust the screen vignette intensity.
 
-また、場面によってゲームが強制終了するゲーム本体の不具合も修正します。
+Configuration changes are applied immediately, even while the game is running.
 
-### インストール
+The mod also fixes certain game crashes that can occur in specific situations.
 
-ビルド済みの `YumiaCamera.dll` を `dinput8.dll` に改名し、`YumiaCamera.ini` と一緒にゲームフォルダ（`Atelier_Yumia.exe` がある場所）へ置きます。
+### Installation
 
-Ultimate ASI Loader（`.asi` ファイルを読み込む Mod ローダー）を使っている場合は、`YumiaCamera.dll` を `YumiaCamera.asi` に改名して置きます。AtelierYumiaFix など、ASI Loader を使う他の Mod と併用する場合はこの方法で置きます。
+Download the latest version from the [Releases page](https://github.com/WolfHeck/atelier-yumia-mods/releases).
 
-Steam Deck や Linux で動かす場合は、Steam の起動オプションに `WINEDLLOVERRIDES="dinput8=n,b" %command%` を追加します。
+For a standard installation, rename the prebuilt `YumiaCamera.dll` to `dinput8.dll` and place it in the game directory (the folder containing `Atelier_Yumia.exe`), together with `YumiaCamera.ini`.
 
-動作状況はゲームフォルダの `YumiaCamera.log` に記録されます。ゲームのアップデート後に動かなくなった機能があれば、このログで確認できます。
+If you are using **Ultimate ASI Loader** (a mod loader that loads `.asi` files), rename `YumiaCamera.dll` to `YumiaCamera.asi` instead.
 
-### 設定
+Use this second method when running the mod alongside other ASI Loader-based mods, such as AtelierYumiaFix.
 
-`YumiaCamera.ini` の値を変更します。倍率は 1.0 がゲーム本来の値です。値が 0 か 1 の項目は、1 で有効になります。
+For Steam Deck or Linux, add the following to the game's Steam launch options:
 
-#### フィールドのカメラ（`[Field]`）
+```text
+WINEDLLOVERRIDES="dinput8=n,b" %command%
+```
 
-| 項目 | 既定値 | 範囲 | 内容 |
-| --- | --- | --- | --- |
-| `FovMultiplier` | 1.0 | 0.2 から 3.0 | 視野角の倍率 |
-| `DistanceMultiplier` | 1.0 | 0.1 から 10.0 | カメラ距離の倍率 |
-| `RotationSpeedMultiplier` | 1.0 | 0.1 から 10.0 | カメラを回す速さの倍率 |
-| `RotationAcceleration` | 0.0 | 0 から 5.0 | カメラを回し続けたときの加速（1.0 で最大 2 倍の速さ） |
-| `RotationAccelerationTime` | 1.0 | 0.1 から 5.0 | 最大の速さになるまでの秒数 |
-| `RotationInertiaTime` | 0.0 | 0 から 1.0 | スティックを離してからカメラが止まるまでの秒数 |
-| `TargetHeightMultiplier` | 1.0 | 0 から 2.0 | カメラが回る中心の高さの倍率（0 で足元） |
-| `LookDownLimitExtension` | 0 | 0 から 90 | 見下ろせる角度を広げる（度） |
-| `DisableLookUpRaise` | 0 | 0 か 1 | 見上げてもキャラクターが画面から外れなくなる |
-| `StickDeadZoneMultiplier` | 1.0 | 0 から 1.0 | スティックの遊びの倍率（小さくすると少し倒しただけでカメラが回る） |
+The mod's status and loading information are recorded in `YumiaCamera.log` in the game directory. This log can be useful for troubleshooting, especially if a game update causes certain features to stop working.
 
-#### 戦闘（`[Battle]`）
+### Configuration
 
-| 項目 | 既定値 | 範囲 | 内容 |
-| --- | --- | --- | --- |
-| `FovMultiplier` | 1.0 | 0.2 から 3.0 | 視野角の倍率 |
-| `DistanceMultiplier` | 1.0 | 0.1 から 10.0 | カメラ距離の倍率（大きくすると必殺技の演出中に壁を突き抜けて見えることがある） |
-| `SwapGuardAndSwitch` | 0 | 0 か 1 | コントローラーのガード（LT）と交代（RT）のボタンを入れ替える |
+Edit the values in `YumiaCamera.ini`.
 
-AtelierYumiaFix の視野角の設定と併用すると効果が重なるため、どちらかの視野角を 1.0 にしてください。
+For multiplier settings, `1.0` represents the game's original value. For settings that accept `0` or `1`, setting the value to `1` enables the feature.
 
-#### 写真モード（`[PhotoMode]`）
+#### Field Camera (`[Field]`)
 
-| 項目 | 既定値 | 範囲 | 内容 |
-| --- | --- | --- | --- |
-| `KeepCharacterVisible` | 0 | 0 か 1 | カメラを近づけてもキャラクターが消えなくなる |
+| Setting | Default | Range | Description |
+|---|---:|---:|---|
+| `FovMultiplier` | 1.0 | 0.2–3.0 | Field of view multiplier. |
+| `DistanceMultiplier` | 1.0 | 0.1–10.0 | Camera distance multiplier. |
+| `RotationSpeedMultiplier` | 1.0 | 0.1–10.0 | Camera rotation speed multiplier. |
+| `RotationAcceleration` | 0.0 | 0–5.0 | Camera acceleration while continuously rotating. At `1.0`, the maximum speed is doubled. |
+| `RotationAccelerationTime` | 1.0 | 0.1–5.0 | Time in seconds required to reach maximum rotation speed. |
+| `RotationInertiaTime` | 0.0 | 0–1.0 | Time in seconds the camera takes to stop after releasing the stick. |
+| `TargetHeightMultiplier` | 1.0 | 0–2.0 | Camera rotation target height multiplier. Set to `0` to target the character's feet. |
+| `LookDownLimitExtension` | 0 | 0–90 | Extends the maximum downward camera angle, in degrees. |
+| `DisableLookUpRaise` | 0 | 0 or 1 | Prevents the character from moving out of the frame when looking upward. |
+| `StickDeadZoneMultiplier` | 1.0 | 0–1.0 | Controller stick dead zone multiplier. Lower values make the camera respond to smaller stick movements. |
 
-#### マップ（`[Map]`）
+#### Battle (`[Battle]`)
 
-| 項目 | 既定値 | 範囲 | 内容 |
-| --- | --- | --- | --- |
-| `RightStickScrollSpeed` | 0.0 | 0 から 5.0 | 右スティックでマップをスクロールする速さ（0 で無効） |
-| `ShowFishingSpots` | 0 | 0 か 1 | マップに釣りポイントが表示されるようになる（マップを開き直すと反映） |
-| `KeepFastTravelVisible` | 0 | 0 か 1 | マップを縮小してもファストトラベル地点が表示されたままになる |
-| `ZoomOutMultiplier` | 1.0 | 1.0 から 10.0 | マップをより縮小できるようにする倍率（2.0 で 2 倍まで、マップ全体が収まる大きさが限度） |
+| Setting | Default | Range | Description |
+|---|---:|---:|---|
+| `FovMultiplier` | 1.0 | 0.2–3.0 | Battle camera field of view multiplier. |
+| `DistanceMultiplier` | 1.0 | 0.1–10.0 | Battle camera distance multiplier. Higher values may cause the camera to clip through walls during special move animations. |
+| `SwapGuardAndSwitch` | 0 | 0 or 1 | Swaps the controller's Guard (LT) and Switch (RT) buttons. |
 
-#### ハウジング（`[Housing]`）
+**Note:** If you use the FOV setting from AtelierYumiaFix at the same time, the effects will stack. Set the FOV multiplier in one of the mods to `1.0` to avoid this.
 
-| 項目 | 既定値 | 範囲 | 内容 |
-| --- | --- | --- | --- |
-| `MoveOutsideArea` | 0 | 0 か 1 | ハウジング中にエリアの外へ出られるようになる |
-| `HideCharacter` | 0 | 0 か 1 | ハウジング中にキャラクターが非表示になる |
-| `IgnoreBaseType` | 0 | 0 か 1 | 温室や倉庫などの設備を、どの拠点にもいくつでも置けるようになる |
+#### Photo Mode (`[PhotoMode]`)
 
-#### ショップ（`[Shop]`）
+| Setting | Default | Range | Description |
+|---|---:|---:|---|
+| `KeepCharacterVisible` | 0 | 0 or 1 | Prevents the character from disappearing when the camera gets too close. |
 
-| 項目 | 既定値 | 範囲 | 内容 |
-| --- | --- | --- | --- |
-| `SkipTradeTalk` | 0 | 0 か 1 | トレード後のセリフを決定ボタンで飛ばせるようになる |
+#### Map (`[Map]`)
 
-#### 画面全体（`[Graphics]`）
+| Setting | Default | Range | Description |
+|---|---:|---:|---|
+| `RightStickScrollSpeed` | 0.0 | 0–5.0 | Map scrolling speed when using the right stick. Set to `0` to disable. |
+| `ShowFishingSpots` | 0 | 0 or 1 | Displays fishing spots on the map. Reopen the map for the change to take effect. |
+| `KeepFastTravelVisible` | 0 | 0 or 1 | Keeps fast travel locations visible when zooming out on the map. |
+| `ZoomOutMultiplier` | 1.0 | 1.0–10.0 | Allows the map to zoom out further. A value of `2.0` doubles the zoom-out range. The limit is reached when the entire map fits on screen. |
 
-| 項目 | 既定値 | 範囲 | 内容 |
-| --- | --- | --- | --- |
-| `VignetteStrength` | 1.0 | 0 から 2.0 | 画面の四隅を暗くする効果（周辺減光）の強さの倍率（0 で無効） |
+#### Housing (`[Housing]`)
 
+| Setting | Default | Range | Description |
+|---|---:|---:|---|
+| `MoveOutsideArea` | 0 | 0 or 1 | Allows you to move outside the designated area while in Housing Mode. |
+| `HideCharacter` | 0 | 0 or 1 | Hides the character while in Housing Mode. |
+| `IgnoreBaseType` | 0 | 0 or 1 | Allows facilities such as greenhouses and storage units to be placed at any base, with no placement limit. |
 
-## 開発
+#### Shop (`[Shop]`)
 
-### 必要なもの
+| Setting | Default | Range | Description |
+|---|---:|---:|---|
+| `SkipTradeTalk` | 0 | 0 or 1 | Allows dialogue after a trade to be skipped using the confirm button. |
 
-- Visual Studio 2022 Build Tools（C++ によるデスクトップ開発）
+#### Graphics (`[Graphics]`)
+
+| Setting | Default | Range | Description |
+|---|---:|---:|---|
+| `VignetteStrength` | 1.0 | 0–2.0 | Vignette intensity multiplier. Set to `0` to disable the effect. |
+
+## Development
+
+### Requirements
+
+- Visual Studio 2022 Build Tools (Desktop development with C++)
 - mise
 
-### ビルドとインストール
+### Building and Installing
 
-リポジトリ直下に `mise.local.toml` を作り、ゲームのインストール先を `YUMIA_DIR` に設定します。`mise.local.toml` は Git の管理対象外です。
+Create a `mise.local.toml` file in the repository root and set `YUMIA_DIR` to your game installation directory. This file is excluded from Git.
 
 ```toml
 [env]
 YUMIA_DIR = "C:/Program Files (x86)/Steam/steamapps/common/Atelier Yumia"
 ```
 
-その後、次のコマンドを実行します。ビルド時に依存ライブラリの safetyhook（関数フックライブラリ）を GitHub から取得します。
+Then run the following commands. During the build process, the `safetyhook` dependency (a function hooking library) is downloaded from GitHub.
+
+Run these commands from a shell where `mise` is available:
 
 ```bash
-# mise を有効化したシェルで実行する
+# Install project dependencies
 mise install
 
-# ビルドのみ（build/yumia-camera/Release/YumiaCamera.dll が生成される）
+# Build only (generates build/yumia-camera/Release/YumiaCamera.dll)
 mise run build
 
-# ビルドしてゲームフォルダへ配置
+# Build and install into the game directory
 mise run install
 
-# ゲームフォルダから削除
+# Remove the mod from the game directory
 mise run uninstall
 ```
 
-`mise run install` は、`mise.toml` の `YUMIA_CAMERA_LOADER` が `dinput8` なら `dinput8.dll`、`asi` なら `YumiaCamera.asi` として配置します。`YumiaCamera.ini` は既に存在する場合は上書きしません。
+The `mise run install` command uses the `YUMIA_CAMERA_LOADER` setting in `mise.toml` to determine the output filename:
 
+- `dinput8`: Installs as `dinput8.dll`.
+- `asi`: Installs as `YumiaCamera.asi`.
 
-## クレジット
+The existing `YumiaCamera.ini` file will not be overwritten if it is already present.
 
-フィールドと戦闘の視野角を変更する箇所と、写真モードでカメラの角度によってキャラクターが消える処理は [AtelierYumiaFix](https://github.com/Lyall/AtelierYumiaFix)（MIT License）の解析結果を参考にしています。
+## Credits
+
+**Original project:** [grassfieldk](https://github.com/grassfieldk/atelier-yumia-mods)
+
+A huge thank you to **grassfieldk** for creating the original YumiaCamera mod and making the source code available. This project is based on that original work.
+
+Some of the analysis related to changing the field and battle camera FOV, as well as preventing the character from disappearing at certain camera angles in Photo Mode, is based on research from [AtelierYumiaFix](https://github.com/Lyall/AtelierYumiaFix) by **Lyall** (MIT License).
+
+Thanks to both developers for their work and contributions to the Atelier Yumia modding community.
